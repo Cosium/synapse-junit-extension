@@ -93,17 +93,16 @@ public class Synapse {
     return new GenericContainer<>(DockerImageName.parse(dockerImageName))
         .withLogConsumer(new Slf4jLogConsumer(LOGGER))
         .withStartupTimeout(Duration.ofMinutes(30))
-        .withCreateContainerCmdModifier(
-            command -> {
-              HostConfig hostConfig = command.getHostConfig();
-              requireNonNull(hostConfig);
-              hostConfig.withMounts(
-                  List.of(
-                      new Mount()
-                          .withVolumeOptions(new VolumeOptions().withLabels(VOLUME_LABELS))
-                          .withSource(volumeName)
-                          .withTarget("/data")));
-            })
+        .withCreateContainerCmdModifier(command -> {
+          HostConfig hostConfig = command.getHostConfig();
+          requireNonNull(hostConfig);
+          hostConfig.withMounts(
+              List.of(
+                  new Mount()
+                      .withVolumeOptions(new VolumeOptions().withLabels(VOLUME_LABELS))
+                      .withSource(volumeName)
+                      .withTarget("/data")));
+        })
         .withEnv("SYNAPSE_SERVER_NAME", networkAlias)
         .withEnv("SYNAPSE_REPORT_STATS", "no");
   }
